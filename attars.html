@@ -1,215 +1,559 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Attars</title>
-<link rel="stylesheet" href="style.css">
-</head>
-  <style>
-body {
-    font-family: Arial;
-    margin: 0;
+<title>Attars - Silk Group</title>
 
-    /* PREMIUM BACKGROUND */
-    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
-    url('backgroundstationery.jpg');
+<style>
 
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
+body{
+    font-family:Arial;
+    margin:0;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+    url('backgroundattars.jpg');
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
 }
 
 /* HEADER */
-.header {
-    background: rgba(0,0,0,0.6);
-    color: gold;
-    padding: 15px;
-    font-size: 22px;
-    display: flex;
-    justify-content: space-between;
-    backdrop-filter: blur(10px);
+.header{
+    background:rgba(0,0,0,0.6);
+    color:gold;
+    padding:15px;
+    font-size:22px;
+    display:flex;
+    justify-content:space-between;
+    backdrop-filter:blur(10px);
 }
 
-.cart {
-    background: gold;
-    color: black;
-    padding: 5px 12px;
-    border-radius: 20px;
-    font-weight: bold;
+.cart{
+    background:gold;
+    color:black;
+    padding:5px 12px;
+    border-radius:20px;
+    font-weight:bold;
 }
 
 /* TITLE */
-h1 {
-    text-align: center;
-    margin: 20px;
-    color: gold;
+h1{
+    text-align:center;
+    margin:20px;
+    color:gold;
 }
 
 /* GRID */
-.container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 30px;
-    padding: 30px;
+.container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:30px;
+    padding:30px;
 }
 
 /* CARD */
-.card {
-    background: rgba(255,255,255,0.1);
-    backdrop-filter: blur(12px);
-    border-radius: 15px;
-    padding: 15px;
-    text-align: center;
-    color: white;
-    transition: 0.3s;
+.card{
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(12px);
+    border-radius:15px;
+    padding:15px;
+    text-align:center;
+    color:white;
+    transition:0.3s;
 }
 
-.card:hover {
-    transform: scale(1.05);
+.card:hover{
+    transform:scale(1.05);
 }
 
 /* IMAGE */
-.card img {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-    border-radius: 12px;
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:12px;
 }
 
-/* TEXT */
-.price {
-    color: gold;
-    font-size: 18px;
-    font-weight: bold;
+/* PRICE */
+.price{
+    color:gold;
+    font-size:18px;
+    font-weight:bold;
 }
 
 /* BUTTONS */
-button {
-    margin: 8px;
-    padding: 10px 15px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: bold;
+button{
+    margin:5px;
+    padding:10px 15px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
 }
 
-.add {
-    background: orange;
+.add{
+    background:orange;
 }
 
-.buy {
-    background: green;
-    color: white;
+.buy{
+    background:green;
+    color:white;
 }
+
+/* PAYMENT POPUP */
+#paymentBox{
+    display:none;
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    z-index:1000;
+    width:320px;
+    text-align:center;
+    box-shadow:0 0 20px black;
+}
+
+#paymentBox h2{
+    color:black;
+}
+
+#paymentBox input{
+    width:90%;
+    padding:10px;
+    margin:10px;
+    border-radius:5px;
+    border:1px solid gray;
+}
+
+.upi{
+    background:purple;
+    color:white;
+}
+
+.cardpay{
+    background:blue;
+    color:white;
+}
+
+.cod{
+    background:green;
+    color:white;
+}
+
+.closebtn{
+    background:red;
+    color:white;
+}
+
 </style>
-
 </head>
 
 <body>
 
 <!-- HEADER -->
 <div class="header">
-    Silk Store 🛍️
-    <div class="cart">Cart: <span id="cartCount">0</span></div>
+Silk Store 🌙
+
+<div class="cart">
+Cart: <span id="cartCount">0</span>
 </div>
 
-
-<body>
-
-<div class="header">
-Silk Store 🛍️
 </div>
 
 <h1>Attars</h1>
 
 <div class="container">
 
+<!-- AMEER UL OUD -->
 <div class="card">
 <img src="ameer-ul-oud.jpg">
-<h3>Ameer-ul-oud</h3>
-<p class="price">₹400 /1 tola</p>
-<button class="add">Add</button>
-<button class="buy">Buy</button>
+<h3>Ameer-ul-Oud</h3>
+<p class="price">₹400 / 1 Tola</p>
+
+<button class="add"
+onclick="addCart('Ameer-ul-Oud')">
+Add to Cart
+</button>
+
+<button class="buy"
+onclick="showPayment('Ameer-ul-Oud',400)">
+Buy Now
+</button>
 </div>
+
+<!-- ONE MILLION -->
 <div class="card">
 <img src="one million.jpg">
 <h3>One Million</h3>
-<p class="price">₹500/1 tola</p>
-<button class="add">Add</button>
-<button class="buy">Buy</button>
+<p class="price">₹500 / 1 Tola</p>
+
+<button class="add"
+onclick="addCart('One Million')">
+Add to Cart
+</button>
+
+<button class="buy"
+onclick="showPayment('One Million',500)">
+Buy Now
+</button>
 </div>
 
+<!-- ARABIAN OUD -->
 <div class="card">
 <img src="arabian oud.jpg">
 <h3>Arabian Oud</h3>
-<p class="price">₹400/1 tola</p>
-<button class="add">Add</button>
-<button class="buy">Buy</button>
+<p class="price">₹400 / 1 Tola</p>
+
+<button class="add"
+onclick="addCart('Arabian Oud')">
+Add to Cart
+</button>
+
+<button class="buy"
+onclick="showPayment('Arabian Oud',400)">
+Buy Now
+</button>
 </div>
+
+<!-- K OUD -->
 <div class="card">
 <img src="k oud.jpg">
-<h3>k oud</h3>
-<p class="price">₹400/1 tola</p>
-<button class="add">Add</button>
-<button class="buy">Buy</button>
+<h3>K Oud</h3>
+<p class="price">₹400 / 1 Tola</p>
+
+<button class="add"
+onclick="addCart('K Oud')">
+Add to Cart
+</button>
+
+<button class="buy"
+onclick="showPayment('K Oud',400)">
+Buy Now
+</button>
 </div>
+
+<!-- WHITE OUD -->
 <div class="card">
 <img src="white oud.jpg">
-<h3>White oud</h3>
-<p class="price">₹500/1 tola</p>
-<button class="add">Add</button>
-<button class="buy">Buy</button>
+<h3>White Oud</h3>
+<p class="price">₹500 / 1 Tola</p>
+
+<button class="add"
+onclick="addCart('White Oud')">
+Add to Cart
+</button>
+
+<button class="buy"
+onclick="showPayment('White Oud',500)">
+Buy Now
+</button>
 </div>
+
+<!-- MUSK SAPHIRE -->
 <div class="card">
 <img src="musk saphire.jpg">
 <h3>Musk Saphire</h3>
-<p class="price">₹300/1 tola</p>
-<button class="add">Add</button>
-<button class="buy">Buy</button>
+<p class="price">₹300 / 1 Tola</p>
+
+<button class="add"
+onclick="addCart('Musk Saphire')">
+Add to Cart
+</button>
+
+<button class="buy"
+onclick="showPayment('Musk Saphire',300)">
+Buy Now
+</button>
 </div>
+
+<!-- MUKHALAT SHEIKHA -->
 <div class="card">
 <img src="mukhalat sheikha.jpg">
-<h3>Mukhalat sheika</h3>
-<p class="price">₹600/1 tola</p>
-<button class="add">Add</button>
-<button class="buy">Buy</button>
+<h3>Mukhalat Sheikha</h3>
+<p class="price">₹600 / 1 Tola</p>
+
+<button class="add"
+onclick="addCart('Mukhalat Sheikha')">
+Add to Cart
+</button>
+
+<button class="buy"
+onclick="showPayment('Mukhalat Sheikha',600)">
+Buy Now
+</button>
 </div>
+
+<!-- FAWAKEH -->
 <div class="card">
 <img src="fawakeh.jpg">
 <h3>Fawakeh</h3>
-<p class="price">₹350/1 tola</p>
-<button class="add">Add</button>
-<button class="buy">Buy</button>
+<p class="price">₹350 / 1 Tola</p>
+
+<button class="add"
+onclick="addCart('Fawakeh')">
+Add to Cart
+</button>
+
+<button class="buy"
+onclick="showPayment('Fawakeh',350)">
+Buy Now
+</button>
 </div>
+
+<!-- BLUE OUD -->
 <div class="card">
 <img src="blue oud.jpg">
 <h3>Blue Oud</h3>
-<p class="price">₹400/1 tola</p>
-<button class="add">Add</button>
-<button class="buy">Buy</button>
+<p class="price">₹400 / 1 Tola</p>
+
+<button class="add"
+onclick="addCart('Blue Oud')">
+Add to Cart
+</button>
+
+<button class="buy"
+onclick="showPayment('Blue Oud',400)">
+Buy Now
+</button>
 </div>
+
+<!-- FIGO -->
 <div class="card">
 <img src="figo.jpg">
 <h3>Figo</h3>
-<p class="price">₹350/1 tola</p>
-<button class="add">Add</button>
-<button class="buy">Buy</button>
+<p class="price">₹350 / 1 Tola</p>
+
+<button class="add"
+onclick="addCart('Figo')">
+Add to Cart
+</button>
+
+<button class="buy"
+onclick="showPayment('Figo',350)">
+Buy Now
+</button>
 </div>
+
+<!-- BIN SHEIKHA -->
 <div class="card">
 <img src="bin sheikha.jpg">
 <h3>Bin Sheikha</h3>
-<p class="price">₹500/1 tola</p>
-<button class="add">Add</button>
-<button class="buy">Buy</button>
+<p class="price">₹500 / 1 Tola</p>
+
+<button class="add"
+onclick="addCart('Bin Sheikha')">
+Add to Cart
+</button>
+
+<button class="buy"
+onclick="showPayment('Bin Sheikha',500)">
+Buy Now
+</button>
 </div>
+
+<!-- ROYAL BLUE -->
 <div class="card">
 <img src="royal blue.jpg">
 <h3>Royal Blue</h3>
-<p class="price">₹650/1 tola</p>
-<button class="add">Add</button>
-<button class="buy">Buy</button>
+<p class="price">₹650 / 1 Tola</p>
+
+<button class="add"
+onclick="addCart('Royal Blue')">
+Add to Cart
+</button>
+
+<button class="buy"
+onclick="showPayment('Royal Blue',650)">
+Buy Now
+</button>
 </div>
 
 </div>
+
+<!-- PAYMENT POPUP -->
+<div id="paymentBox">
+
+<h2>Select Payment</h2>
+
+<p id="productText"></p>
+
+<input type="number"
+id="qty"
+placeholder="Enter Quantity">
+
+<!-- QR -->
+<img src="upiqr.jpg"
+style="
+width:150px;
+margin:10px;
+border-radius:10px;
+">
+
+<p style="color:black;">
+UPI ID: yourupiid@upi
+</p>
+
+<button class="upi" onclick="payUPI()">
+UPI
+</button>
+
+<button class="cardpay" onclick="payCard()">
+Card
+</button>
+
+<button class="cod" onclick="payCOD()">
+COD
+</button>
+
+<br><br>
+
+<button class="closebtn"
+onclick="closePayment()">
+Close
+</button>
+
+</div>
+
+<script>
+
+let cart = [];
+
+let currentItem = "";
+let currentPrice = 0;
+
+// ADD TO CART
+function addCart(item){
+
+cart.push(item);
+
+document.getElementById("cartCount").innerText =
+cart.length;
+
+alert(item + " added to cart 🛒");
+
+}
+
+// OPEN PAYMENT
+function showPayment(item, price){
+
+currentItem = item;
+currentPrice = price;
+
+document.getElementById("paymentBox").style.display =
+"block";
+
+document.getElementById("productText").innerHTML =
+item + " - ₹" + price;
+
+}
+
+// CLOSE
+function closePayment(){
+
+document.getElementById("paymentBox").style.display =
+"none";
+
+}
+
+// UPI PAYMENT
+function payUPI(){
+
+let qty =
+document.getElementById("qty").value;
+
+if(!qty){
+alert("Enter quantity");
+return;
+}
+
+let total = qty * currentPrice;
+
+let msg =
+"🛒 Order Details:\n" +
+"Product: " + currentItem + "\n" +
+"Quantity: " + qty + "\n" +
+"Total: ₹" + total + "\n" +
+"Payment: UPI";
+
+window.open(
+"https://wa.me/919493376611?text=" +
+encodeURIComponent(msg)
+);
+
+// CHANGE THIS
+let upi = "yourupiid@upi";
+
+let payLink =
+"upi://pay?pa=" + upi +
+"&pn=Silk%20Group" +
+"&am=" + total +
+"&cu=INR";
+
+window.open(payLink);
+
+}
+
+// CARD PAYMENT
+function payCard(){
+
+let qty =
+document.getElementById("qty").value;
+
+if(!qty){
+alert("Enter quantity");
+return;
+}
+
+let total = qty * currentPrice;
+
+let msg =
+"🛒 Card Payment Order:\n" +
+"Product: " + currentItem + "\n" +
+"Quantity: " + qty + "\n" +
+"Total: ₹" + total;
+
+window.open(
+"https://wa.me/919493376611?text=" +
+encodeURIComponent(msg)
+);
+
+alert("Card payment link will be shared 💳");
+
+}
+
+// COD
+function payCOD(){
+
+let qty =
+document.getElementById("qty").value;
+
+if(!qty){
+alert("Enter quantity");
+return;
+}
+
+let total = qty * currentPrice;
+
+let msg =
+"🛒 COD Order:\n" +
+"Product: " + currentItem + "\n" +
+"Quantity: " + qty + "\n" +
+"Total: ₹" + total;
+
+window.open(
+"https://wa.me/919493376611?text=" +
+encodeURIComponent(msg)
+);
+
+alert("Cash on Delivery Order Placed ✅");
+
+}
+
+</script>
+
 </body>
-<script src="script.js"></script>
 </html>
