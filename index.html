@@ -75,48 +75,89 @@ color:gold;
 height:100vh;
 position:relative;
 overflow:hidden;
+display:flex;
+align-items:center;
+justify-content:center;
 }
+
+/* SLIDES */
 
 .slide{
 position:absolute;
 width:100%;
 height:100%;
 display:none;
+z-index:1;
 }
 
 .slide img{
 width:100%;
 height:100%;
 object-fit:cover;
-filter:brightness(40%);
+animation:zoom 8s infinite;
+filter:brightness(45%);
 }
 
-.hero-text{
+@keyframes zoom{
+
+0%{
+transform:scale(1);
+}
+
+100%{
+transform:scale(1.1);
+}
+
+}
+
+/* OVERLAY */
+
+.hero-overlay{
 position:absolute;
-top:50%;
-left:8%;
-transform:translateY(-50%);
-z-index:10;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.5);
+z-index:2;
+}
+
+/* HERO CONTENT */
+
+.hero-content{
+position:relative;
+z-index:5;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 80px;
+gap:50px;
+}
+
+/* LEFT SIDE */
+
+.hero-left{
 max-width:700px;
 }
 
-.hero-text h1{
-font-size:70px;
-margin-bottom:20px;
-line-height:1.2;
+.hero-left h1{
+font-size:75px;
+line-height:1.1;
+margin-bottom:25px;
 }
 
-.hero-text p{
-font-size:22px;
-line-height:1.7;
-margin-bottom:30px;
+.hero-left p{
+font-size:24px;
+line-height:1.8;
+margin-bottom:35px;
 }
+
+/* BUTTON */
 
 .hero-btn{
 padding:16px 35px;
-border:none;
 background:gold;
 color:black;
+border:none;
 font-size:18px;
 font-weight:bold;
 border-radius:8px;
@@ -127,6 +168,41 @@ transition:0.3s;
 .hero-btn:hover{
 background:white;
 transform:scale(1.05);
+}
+
+/* RIGHT SIDE */
+
+.hero-right{
+display:grid;
+grid-template-columns:repeat(2,220px);
+gap:20px;
+}
+
+/* BOX */
+
+.right-box{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(12px);
+border-radius:18px;
+overflow:hidden;
+transition:0.4s;
+box-shadow:0 0 20px rgba(0,0,0,0.3);
+}
+
+.right-box:hover{
+transform:translateY(-10px);
+}
+
+.right-box img{
+width:100%;
+height:170px;
+object-fit:cover;
+}
+
+.right-box h3{
+padding:15px;
+text-align:center;
+color:gold;
 }
 
 /* ================= SECTIONS ================= */
@@ -149,8 +225,8 @@ background:rgba(255,255,255,0.08);
 backdrop-filter:blur(12px);
 padding:35px;
 border-radius:20px;
-line-height:1.9;
 box-shadow:0 0 20px rgba(255,215,0,0.1);
+line-height:1.9;
 }
 
 /* ================= CARDS ================= */
@@ -229,7 +305,7 @@ transition:0.4s;
 transform:scale(1.04);
 }
 
-/* ================= LEADERSHIP ================= */
+/* ================= TEAM ================= */
 
 .team{
 display:flex;
@@ -323,7 +399,26 @@ margin-bottom:10px;
 
 /* ================= MOBILE ================= */
 
-@media(max-width:768px){
+@media(max-width:1000px){
+
+.hero-content{
+flex-direction:column;
+padding:120px 20px;
+text-align:center;
+}
+
+.hero-left h1{
+font-size:42px;
+}
+
+.hero-left p{
+font-size:18px;
+}
+
+.hero-right{
+grid-template-columns:repeat(2,1fr);
+width:100%;
+}
 
 .navbar{
 flex-direction:column;
@@ -333,14 +428,6 @@ padding:15px;
 nav{
 margin-top:10px;
 text-align:center;
-}
-
-.hero-text h1{
-font-size:40px;
-}
-
-.hero-text p{
-font-size:18px;
 }
 
 .section{
@@ -380,27 +467,38 @@ font-size:38px;
 
 </header>
 
-<!-- ================= HERO SLIDER ================= -->
+<!-- ================= HERO SECTION ================= -->
 
 <section class="hero">
 
-<div class="slide">
+<!-- SLIDE 1 -->
+<div class="slide fade">
 <img src="shop1.jpg">
 </div>
 
-<div class="slide">
+<!-- SLIDE 2 -->
+<div class="slide fade">
 <img src="shop2.jpg">
 </div>
 
-<div class="slide">
+<!-- SLIDE 3 -->
+<div class="slide fade">
 <img src="shop3.jpg">
 </div>
 
-<div class="slide">
+<!-- SLIDE 4 -->
+<div class="slide fade">
 <img src="shop4.jpg">
 </div>
 
-<div class="hero-text">
+<!-- OVERLAY -->
+<div class="hero-overlay"></div>
+
+<!-- HERO CONTENT -->
+<div class="hero-content">
+
+<!-- LEFT -->
+<div class="hero-left">
 
 <h1>
 Helping Shape Innovation For Modern Shopping
@@ -416,6 +514,33 @@ Ice Creams, Chocolates & Online Services.
 EXPLORE PRODUCTS
 </button>
 </a>
+
+</div>
+
+<!-- RIGHT -->
+<div class="hero-right">
+
+<div class="right-box">
+<img src="gift.jpg">
+<h3>Gift Collections</h3>
+</div>
+
+<div class="right-box">
+<img src="perfume.jpg">
+<h3>Premium Perfumes</h3>
+</div>
+
+<div class="right-box">
+<img src="stationery.jpg">
+<h3>Stationery</h3>
+</div>
+
+<div class="right-box">
+<img src="icecream.jpg">
+<h3>Ice Creams</h3>
+</div>
+
+</div>
 
 </div>
 
@@ -473,35 +598,20 @@ Our Services
 
 <div class="card">
 <img src="service1.jpg">
-
 <h3>CSC Services</h3>
-
-<p>
-Aadhaar, PAN, Passport, Bill Payments & Online Services
-</p>
-
+<p>Aadhaar, PAN, Passport & Online Services</p>
 </div>
 
 <div class="card">
 <img src="service2.jpg">
-
 <h3>Silk Technologies</h3>
-
-<p>
-Website Services, Digital Solutions & Technology Works
-</p>
-
+<p>Websites, Digital Solutions & Technology</p>
 </div>
 
 <div class="card">
 <img src="service3.jpg">
-
 <h3>Online Services</h3>
-
-<p>
-Printing, Xerox, Online Forms & Digital Support
-</p>
-
+<p>Printing, Xerox & Digital Support</p>
 </div>
 
 </div>
@@ -535,22 +645,6 @@ Business Segments
 </div>
 
 <div class="card">
-<img src="chocolate.jpg">
-<h3>Chocolates</h3>
-<a href="chocolates.html">
-<button>Shop Now</button>
-</a>
-</div>
-
-<div class="card">
-<img src="icecream.jpg">
-<h3>Ice Cream</h3>
-<a href="icecream.html">
-<button>Shop Now</button>
-</a>
-</div>
-
-<div class="card">
 <img src="perfume.jpg">
 <h3>Perfumes</h3>
 <a href="perfumes.html">
@@ -562,6 +656,22 @@ Business Segments
 <img src="attar.jpg">
 <h3>Attars</h3>
 <a href="attars.html">
+<button>Shop Now</button>
+</a>
+</div>
+
+<div class="card">
+<img src="icecream.jpg">
+<h3>Ice Creams</h3>
+<a href="icecream.html">
+<button>Shop Now</button>
+</a>
+</div>
+
+<div class="card">
+<img src="chocolate.jpg">
+<h3>Chocolates</h3>
+<a href="chocolates.html">
 <button>Shop Now</button>
 </a>
 </div>
@@ -628,14 +738,14 @@ Founder & Director
 </h4>
 
 <p>
-Driving innovation and business growth with a strong vision for expanding Silk Group into a trusted and recognized brand.
+Driving innovation and business growth with a strong vision for expanding Silk Group.
 </p>
 
 </div>
 
 <div class="team-card">
 
-<img src="Chairman.jpg">
+<img src="chairman.jpg">
 
 <h3>
 Syed Ahmed
@@ -646,7 +756,7 @@ Chairman
 </h4>
 
 <p>
-Providing leadership, strategic direction, and ensuring long-term success through strong values and experience.
+Providing leadership, strategic direction and long-term business success.
 </p>
 
 </div>
@@ -668,23 +778,21 @@ Contact Us
 <p>
 📞 9493376611<br>
 📞 9491874711<br>
-📞 9440774711<br>
-📞 9052286611<br>
-📞 8179535117
+📞 9440774711
 </p>
 
 <br>
 
 <p>
 📍 Shop No:01, Below TGB Bank,<br>
-Village Manneguda, Pudur,<br>
+Village Manneguda, Pudur Mandal,<br>
 Vikarabad - 501101
 </p>
 
 <br>
 
 <iframe
-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2971.1253141420716!2d77.9851502!3d17.296751900000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcbdfab6b94983f%3A0x90829c98261187fc!2sSilk%20Group%20(%20Online%20Services%2C%20Gift%20Articles%2C%20Perfumes%2C%20Attars%2C%20Stationery%20%26%20General%20Items%20)!5e1!3m2!1sen!2sin!4v1775652322186!5m2!1sen!2sin"
+src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2971.1253141420716!2d77.9851502!3d17.296751900000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcbdfab6b94983f%3A0x90829c98261187fc!2sSilk%20Group!5e1!3m2!1sen!2sin!4v1775652322186!5m2!1sen!2sin"
 width="100%"
 height="400"
 style="border:0; border-radius:15px;"
@@ -708,7 +816,7 @@ loading="lazy">
 
 </footer>
 
-<!-- ================= SOCIAL ICONS ================= -->
+<!-- ================= SOCIAL ================= -->
 
 <div class="social-icons">
 
@@ -730,7 +838,7 @@ loading="lazy">
 
 </div>
 
-<!-- ================= SLIDER SCRIPT ================= -->
+<!-- ================= SLIDER ================= -->
 
 <script>
 
