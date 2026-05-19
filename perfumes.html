@@ -1,53 +1,423 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Perfumes</title>
-<link rel="stylesheet" href="style.css">
+<title>Perfumes - Silk Group</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    margin:0;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+    url('backgroundperfume.jpg');
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+}
+
+/* HEADER */
+.header{
+    background:rgba(0,0,0,0.6);
+    color:gold;
+    padding:15px;
+    font-size:22px;
+    display:flex;
+    justify-content:space-between;
+    backdrop-filter:blur(10px);
+}
+
+.cart{
+    background:gold;
+    color:black;
+    padding:5px 12px;
+    border-radius:20px;
+    font-weight:bold;
+}
+
+/* TITLE */
+h1{
+    text-align:center;
+    margin:20px;
+    color:gold;
+}
+
+/* GRID */
+.container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:30px;
+    padding:30px;
+}
+
+/* CARD */
+.card{
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(12px);
+    border-radius:15px;
+    padding:15px;
+    text-align:center;
+    color:white;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:scale(1.05);
+}
+
+/* IMAGE */
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:12px;
+}
+
+/* PRICE */
+.price{
+    color:gold;
+    font-size:18px;
+    font-weight:bold;
+}
+
+/* BUTTONS */
+button{
+    margin:5px;
+    padding:10px 15px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.add{
+    background:orange;
+}
+
+.buy{
+    background:green;
+    color:white;
+}
+
+/* PAYMENT POPUP */
+#paymentBox{
+    display:none;
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    z-index:1000;
+    width:320px;
+    text-align:center;
+    box-shadow:0 0 20px black;
+}
+
+#paymentBox h2{
+    color:black;
+}
+
+#paymentBox input{
+    width:90%;
+    padding:10px;
+    margin:10px;
+    border-radius:5px;
+    border:1px solid gray;
+}
+
+.upi{
+    background:purple;
+    color:white;
+}
+
+.cardpay{
+    background:blue;
+    color:white;
+}
+
+.cod{
+    background:green;
+    color:white;
+}
+
+.closebtn{
+    background:red;
+    color:white;
+}
+
+</style>
 </head>
 
 <body>
 
+<!-- HEADER -->
 <div class="header">
-Silk Store 🛍️
+Silk Store 🌸
+
+<div class="cart">
+Cart: <span id="cartCount">0</span>
+</div>
+
 </div>
 
 <h1>Perfumes</h1>
 
 <div class="container">
 
+<!-- PREMIUM PERFUME -->
 <div class="card">
 <img src="perfume 1.jpg">
 <h3>Premium Perfume</h3>
 <p class="price">₹500</p>
-<button class="add">Add</button>
-<button class="buy">Buy</button>
-  <div class="container">
 
+<button class="add"
+onclick="addCart('Premium Perfume')">
+Add to Cart
+</button>
+
+<button class="buy"
+onclick="showPayment('Premium Perfume',500)">
+Buy Now
+</button>
+</div>
+
+<!-- ROSE PERFUME -->
 <div class="card">
 <img src="perfume1.jpg">
 <h3>Rose Perfume</h3>
 <p class="price">₹500</p>
-<button onclick="buyNow('Rose Perfume')">Buy</button>
+
+<button class="add"
+onclick="addCart('Rose Perfume')">
+Add to Cart
+</button>
+
+<button class="buy"
+onclick="showPayment('Rose Perfume',500)">
+Buy Now
+</button>
 </div>
 
+<!-- OUD PERFUME -->
 <div class="card">
 <img src="perfume2.jpg">
 <h3>Oud Perfume</h3>
 <p class="price">₹700</p>
-<button onclick="buyNow('Oud Perfume')">Buy</button>
+
+<button class="add"
+onclick="addCart('Oud Perfume')">
+Add to Cart
+</button>
+
+<button class="buy"
+onclick="showPayment('Oud Perfume',700)">
+Buy Now
+</button>
 </div>
 
+<!-- LUXURY PERFUME -->
 <div class="card">
 <img src="perfume3.jpg">
 <h3>Luxury Perfume</h3>
 <p class="price">₹900</p>
-<button onclick="buyNow('Luxury Perfume')">Buy</button>
-</div>
-<script src="script.js"></script>
-</div>
+
+<button class="add"
+onclick="addCart('Luxury Perfume')">
+Add to Cart
+</button>
+
+<button class="buy"
+onclick="showPayment('Luxury Perfume',900)">
+Buy Now
+</button>
 </div>
 
 </div>
+
+<!-- PAYMENT POPUP -->
+<div id="paymentBox">
+
+<h2>Select Payment</h2>
+
+<p id="productText"></p>
+
+<input type="number"
+id="qty"
+placeholder="Enter Quantity">
+
+<!-- QR -->
+<img src="upiqr.jpg"
+style="
+width:150px;
+margin:10px;
+border-radius:10px;
+">
+
+<p style="color:black;">
+UPI ID: yourupiid@upi
+</p>
+
+<button class="upi" onclick="payUPI()">
+UPI
+</button>
+
+<button class="cardpay" onclick="payCard()">
+Card
+</button>
+
+<button class="cod" onclick="payCOD()">
+COD
+</button>
+
+<br><br>
+
+<button class="closebtn"
+onclick="closePayment()">
+Close
+</button>
+
+</div>
+
+<script>
+
+let cart = [];
+
+let currentItem = "";
+let currentPrice = 0;
+
+// ADD TO CART
+function addCart(item){
+
+cart.push(item);
+
+document.getElementById("cartCount").innerText =
+cart.length;
+
+alert(item + " added to cart 🛒");
+
+}
+
+// OPEN PAYMENT
+function showPayment(item, price){
+
+currentItem = item;
+currentPrice = price;
+
+document.getElementById("paymentBox").style.display =
+"block";
+
+document.getElementById("productText").innerHTML =
+item + " - ₹" + price;
+
+}
+
+// CLOSE
+function closePayment(){
+
+document.getElementById("paymentBox").style.display =
+"none";
+
+}
+
+// UPI PAYMENT
+function payUPI(){
+
+let qty =
+document.getElementById("qty").value;
+
+if(!qty){
+alert("Enter quantity");
+return;
+}
+
+let total = qty * currentPrice;
+
+let msg =
+"🛒 Order Details:\n" +
+"Product: " + currentItem + "\n" +
+"Quantity: " + qty + "\n" +
+"Total: ₹" + total + "\n" +
+"Payment: UPI";
+
+window.open(
+"https://wa.me/919493376611?text=" +
+encodeURIComponent(msg)
+);
+
+// CHANGE THIS
+let upi = "yourupiid@upi";
+
+let payLink =
+"upi://pay?pa=" + upi +
+"&pn=Silk%20Group" +
+"&am=" + total +
+"&cu=INR";
+
+window.open(payLink);
+
+}
+
+// CARD PAYMENT
+function payCard(){
+
+let qty =
+document.getElementById("qty").value;
+
+if(!qty){
+alert("Enter quantity");
+return;
+}
+
+let total = qty * currentPrice;
+
+let msg =
+"🛒 Card Payment Order:\n" +
+"Product: " + currentItem + "\n" +
+"Quantity: " + qty + "\n" +
+"Total: ₹" + total;
+
+window.open(
+"https://wa.me/919493376611?text=" +
+encodeURIComponent(msg)
+);
+
+alert("Card payment link will be shared 💳");
+
+}
+
+// COD
+function payCOD(){
+
+let qty =
+document.getElementById("qty").value;
+
+if(!qty){
+alert("Enter quantity");
+return;
+}
+
+let total = qty * currentPrice;
+
+let msg =
+"🛒 COD Order:\n" +
+"Product: " + currentItem + "\n" +
+"Quantity: " + qty + "\n" +
+"Total: ₹" + total;
+
+window.open(
+"https://wa.me/919493376611?text=" +
+encodeURIComponent(msg)
+);
+
+alert("Cash on Delivery Order Placed ✅");
+
+}
+
+</script>
 
 </body>
 </html>
