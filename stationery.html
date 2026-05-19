@@ -1,4 +1,4 @@
-<<!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
 <title>Stationery - Silk Group</title>
@@ -6,7 +6,7 @@
 <style>
 
 body{
-    font-family: Arial;
+    font-family:Arial;
     margin:0;
 
     background:
@@ -40,8 +40,8 @@ body{
 /* TITLE */
 h1{
     text-align:center;
-    color:gold;
     margin:20px;
+    color:gold;
 }
 
 /* GRID */
@@ -75,7 +75,7 @@ h1{
     border-radius:12px;
 }
 
-/* PRICE */
+/* TEXT */
 .price{
     color:gold;
     font-size:18px;
@@ -112,43 +112,36 @@ button{
 }
 
 </style>
+
 </head>
 
 <body>
 
 <!-- HEADER -->
 <div class="header">
-Silk Store 🛍️
-<div class="cart">
-Cart: <span id="cartCount">0</span>
-</div>
+    Silk Store 🛍️
+    <div class="cart">
+        Cart: <span id="cartCount">0</span>
+    </div>
 </div>
 
 <h1>Stationery Items</h1>
 
 <div class="container">
 
-<!-- PRODUCT CARD -->
+<!-- PENS -->
 <div class="card">
 <img src="pens.jpg">
 <h3>Pens Pack</h3>
 <p class="price">₹50</p>
 
-<button class="add" onclick="addCart('Pens Pack')">
-Add to Cart
-</button>
+<button class="add" onclick="addCart('Pens Pack')">Add to Cart</button>
 
-<button class="upi" onclick="payUPI('Pens Pack',50)">
-UPI
-</button>
+<button class="upi" onclick="payUPI('Pens Pack',50)">UPI</button>
 
-<button class="cardpay" onclick="payCard('Pens Pack',50)">
-Card
-</button>
+<button class="cardpay" onclick="payCard('Pens Pack',50)">Card</button>
 
-<button class="cod" onclick="cashOnDelivery('Pens Pack',50)">
-COD
-</button>
+<button class="cod" onclick="cashOnDelivery('Pens Pack',50)">COD</button>
 </div>
 
 <!-- NOTEBOOK -->
@@ -157,44 +150,28 @@ COD
 <h3>Notebook</h3>
 <p class="price">₹120</p>
 
-<button class="add" onclick="addCart('Notebook')">
-Add to Cart
-</button>
+<button class="add" onclick="addCart('Notebook')">Add to Cart</button>
 
-<button class="upi" onclick="payUPI('Notebook',120)">
-UPI
-</button>
+<button class="upi" onclick="payUPI('Notebook',120)">UPI</button>
 
-<button class="cardpay" onclick="payCard('Notebook',120)">
-Card
-</button>
+<button class="cardpay" onclick="payCard('Notebook',120)">Card</button>
 
-<button class="cod" onclick="cashOnDelivery('Notebook',120)">
-COD
-</button>
+<button class="cod" onclick="cashOnDelivery('Notebook',120)">COD</button>
 </div>
 
-<!-- FILES -->
+<!-- FILE -->
 <div class="card">
 <img src="files.jpg">
 <h3>File Folder</h3>
 <p class="price">₹30</p>
 
-<button class="add" onclick="addCart('File Folder')">
-Add to Cart
-</button>
+<button class="add" onclick="addCart('File Folder')">Add to Cart</button>
 
-<button class="upi" onclick="payUPI('File Folder',30)">
-UPI
-</button>
+<button class="upi" onclick="payUPI('File Folder',30)">UPI</button>
 
-<button class="cardpay" onclick="payCard('File Folder',30)">
-Card
-</button>
+<button class="cardpay" onclick="payCard('File Folder',30)">Card</button>
 
-<button class="cod" onclick="cashOnDelivery('File Folder',30)">
-COD
-</button>
+<button class="cod" onclick="cashOnDelivery('File Folder',30)">COD</button>
 </div>
 
 <!-- FABER -->
@@ -203,67 +180,163 @@ COD
 <h3>Faber Castell Colour Set</h3>
 <p class="price">₹50</p>
 
-<button class="add" onclick="addCart('Faber Castell')">
-Add to Cart
-</button>
+<button class="add" onclick="addCart('Faber Castell')">Add to Cart</button>
 
-<button class="upi" onclick="payUPI('Faber Castell',50)">
-UPI
-</button>
+<button class="upi" onclick="payUPI('Faber Castell',50)">UPI</button>
 
-<button class="cardpay" onclick="payCard('Faber Castell',50)">
-Card
-</button>
+<button class="cardpay" onclick="payCard('Faber Castell',50)">Card</button>
 
-<button class="cod" onclick="cashOnDelivery('Faber Castell',50)">
-COD
-</button>
+<button class="cod" onclick="cashOnDelivery('Faber Castell',50)">COD</button>
 </div>
 
-<!-- FOUNTAIN PEN -->
+<!-- NOTE1 -->
+<div class="card">
+<img src="note1.jpg">
+<h3>Notebook</h3>
+<p class="price">₹120</p>
+
+<button class="add" onclick="addCart('Notebook')">Add to Cart</button>
+
+<button class="upi" onclick="payUPI('Notebook',120)">UPI</button>
+
+<button class="cardpay" onclick="payCard('Notebook',120)">Card</button>
+
+<button class="cod" onclick="cashOnDelivery('Notebook',120)">COD</button>
+</div>
+
+<!-- FILE1 -->
+<div class="card">
+<img src="file1.jpg">
+<h3>Office Files</h3>
+<p class="price">₹80</p>
+
+<button class="add" onclick="addCart('Office Files')">Add to Cart</button>
+
+<button class="upi" onclick="payUPI('Office Files',80)">UPI</button>
+
+<button class="cardpay" onclick="payCard('Office Files',80)">Card</button>
+
+<button class="cod" onclick="cashOnDelivery('Office Files',80)">COD</button>
+</div>
+
+<!-- MARKERS -->
+<div class="card">
+<img src="markers.jpg">
+<h3>Chisel Marker</h3>
+<p class="price">₹100</p>
+
+<button class="add" onclick="addCart('Chisel Marker')">Add to Cart</button>
+
+<button class="upi" onclick="payUPI('Chisel Marker',100)">UPI</button>
+
+<button class="cardpay" onclick="payCard('Chisel Marker',100)">Card</button>
+
+<button class="cod" onclick="cashOnDelivery('Chisel Marker',100)">COD</button>
+</div>
+
+<!-- APSARA ERASER -->
+<div class="card">
+<img src="apsaraeraser.jpg">
+<h3>Apsara Eraser</h3>
+<p class="price">₹100</p>
+
+<button class="add" onclick="addCart('Apsara Eraser')">Add to Cart</button>
+
+<button class="upi" onclick="payUPI('Apsara Eraser',100)">UPI</button>
+
+<button class="cardpay" onclick="payCard('Apsara Eraser',100)">Card</button>
+
+<button class="cod" onclick="cashOnDelivery('Apsara Eraser',100)">COD</button>
+</div>
+
+<!-- APSARA PENCIL -->
+<div class="card">
+<img src="apsarapencil.jpg">
+<h3>Apsara Pencil</h3>
+<p class="price">₹100</p>
+
+<button class="add" onclick="addCart('Apsara Pencil')">Add to Cart</button>
+
+<button class="upi" onclick="payUPI('Apsara Pencil',100)">UPI</button>
+
+<button class="cardpay" onclick="payCard('Apsara Pencil',100)">Card</button>
+
+<button class="cod" onclick="cashOnDelivery('Apsara Pencil',100)">COD</button>
+</div>
+
+<!-- APSARA SHARPNER -->
+<div class="card">
+<img src="apsarasharpner.jpg">
+<h3>Apsara Sharpner</h3>
+<p class="price">₹100</p>
+
+<button class="add" onclick="addCart('Apsara Sharpner')">Add to Cart</button>
+
+<button class="upi" onclick="payUPI('Apsara Sharpner',100)">UPI</button>
+
+<button class="cardpay" onclick="payCard('Apsara Sharpner',100)">Card</button>
+
+<button class="cod" onclick="cashOnDelivery('Apsara Sharpner',100)">COD</button>
+</div>
+
+<!-- FOUNTAIN -->
 <div class="card">
 <img src="fountainpen.jpg">
 <h3>Fountain Pen</h3>
 <p class="price">₹100</p>
 
-<button class="add" onclick="addCart('Fountain Pen')">
-Add to Cart
-</button>
+<button class="add" onclick="addCart('Fountain Pen')">Add to Cart</button>
 
-<button class="upi" onclick="payUPI('Fountain Pen',100)">
-UPI
-</button>
+<button class="upi" onclick="payUPI('Fountain Pen',100)">UPI</button>
 
-<button class="cardpay" onclick="payCard('Fountain Pen',100)">
-Card
-</button>
+<button class="cardpay" onclick="payCard('Fountain Pen',100)">Card</button>
 
-<button class="cod" onclick="cashOnDelivery('Fountain Pen',100)">
-COD
-</button>
+<button class="cod" onclick="cashOnDelivery('Fountain Pen',100)">COD</button>
 </div>
 
-<!-- MEOW PEN -->
+<!-- MEOW -->
 <div class="card">
 <img src="meow.jpg">
 <h3>Meow Pen</h3>
 <p class="price">₹100</p>
 
-<button class="add" onclick="addCart('Meow Pen')">
-Add to Cart
-</button>
+<button class="add" onclick="addCart('Meow Pen')">Add to Cart</button>
 
-<button class="upi" onclick="payUPI('Meow Pen',100)">
-UPI
-</button>
+<button class="upi" onclick="payUPI('Meow Pen',100)">UPI</button>
 
-<button class="cardpay" onclick="payCard('Meow Pen',100)">
-Card
-</button>
+<button class="cardpay" onclick="payCard('Meow Pen',100)">Card</button>
 
-<button class="cod" onclick="cashOnDelivery('Meow Pen',100)">
-COD
-</button>
+<button class="cod" onclick="cashOnDelivery('Meow Pen',100)">COD</button>
+</div>
+
+<!-- PENTONIC -->
+<div class="card">
+<img src="pentonic.jpg">
+<h3>Pentonic Pen</h3>
+<p class="price">₹100</p>
+
+<button class="add" onclick="addCart('Pentonic Pen')">Add to Cart</button>
+
+<button class="upi" onclick="payUPI('Pentonic Pen',100)">UPI</button>
+
+<button class="cardpay" onclick="payCard('Pentonic Pen',100)">Card</button>
+
+<button class="cod" onclick="cashOnDelivery('Pentonic Pen',100)">COD</button>
+</div>
+
+<!-- REYNOLDS -->
+<div class="card">
+<img src="reynolds.jpg">
+<h3>Reynolds Ball Pen</h3>
+<p class="price">₹100</p>
+
+<button class="add" onclick="addCart('Reynolds Ball Pen')">Add to Cart</button>
+
+<button class="upi" onclick="payUPI('Reynolds Ball Pen',100)">UPI</button>
+
+<button class="cardpay" onclick="payCard('Reynolds Ball Pen',100)">Card</button>
+
+<button class="cod" onclick="cashOnDelivery('Reynolds Ball Pen',100)">COD</button>
 </div>
 
 </div>
@@ -280,13 +353,17 @@ cart.push(item);
 document.getElementById("cartCount").innerText = cart.length;
 
 alert(item + " added to cart 🛒");
+
 }
 
 // UPI
 function payUPI(item, price){
 
 let qty = prompt("Enter quantity:");
+if(!qty) return;
+
 let address = prompt("Enter your address:");
+if(!address) return;
 
 let total = qty * price;
 
@@ -299,10 +376,11 @@ let msg =
 "Payment: UPI";
 
 window.open(
-"https://wa.me/919491874711?text=" +
+"https://wa.me/919493376611?text=" +
 encodeURIComponent(msg)
 );
 
+// CHANGE THIS
 let upi = "yourupiid@upi";
 
 let payLink =
@@ -312,6 +390,7 @@ let payLink =
 "&cu=INR";
 
 window.open(payLink);
+
 }
 
 // CARD
@@ -330,11 +409,12 @@ let msg =
 "Address: " + address;
 
 window.open(
-"https://wa.me/919491874711?text=" +
+"https://wa.me/919493376611?text=" +
 encodeURIComponent(msg)
 );
 
 alert("We will send card payment link shortly 💳");
+
 }
 
 // COD
@@ -353,11 +433,12 @@ let msg =
 "Address: " + address;
 
 window.open(
-"https://wa.me/919491874711?text=" +
+"https://wa.me/919493376611?text=" +
 encodeURIComponent(msg)
 );
 
 alert("Cash on Delivery Order Placed ✅");
+
 }
 
 </script>
